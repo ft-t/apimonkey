@@ -3,18 +3,28 @@ package sdk_test
 import (
 	"testing"
 
-	sdk2 "github.com/ft-t/apimonkey/pkg/sdk"
+	"github.com/stretchr/testify/assert"
+
+	"github.com/ft-t/apimonkey/pkg/sdk"
 )
 
-func TestSdk(t *testing.T) { // just coverage
-	sdk := sdk2.NewSDK()
+// Without an open Stream Deck connection every write panics. Sharing one SDK
+// across the subtests proves each panic releases the write lock.
+func TestSDKReleasesLockAfterFailedWrite(t *testing.T) {
+	subject := sdk.NewSDK()
+	tests := []struct {
+		name  string
+		write func()
+	}{
+		{name: "ShowAlert", write: func() { subject.ShowAlert("ctxID") }},
+		{name: "ShowOk", write: func() { subject.ShowOk("ctxID") }},
+		{name: "SetTitle", write: func() { subject.SetTitle("ctxID", "title", 0) }},
+		{name: "SetImage", write: func() { subject.SetImage("ctxID", "imageData", 0) }},
+	}
 
-	defer func() {
-		_ = recover()
-	}()
-
-	sdk.ShowAlert("ctxID")
-	sdk.ShowOk("ctxID")
-	sdk.SetTitle("ctxID", "title", 0)
-	sdk.SetImage("ctxID", "imageData", 0)
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			assert.Panics(t, test.write)
+		})
+	}
 }
