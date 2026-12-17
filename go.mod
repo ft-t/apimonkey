@@ -1,6 +1,6 @@
 module github.com/ft-t/apimonkey
 
-go 1.26.12
+go 1.27.5
 
 require (
 	github.com/cockroachdb/errors v1.14.0

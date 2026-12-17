@@ -10,7 +10,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    container: golang:1.26.12-alpine
+    container: golang:1.27.5-alpine
     env:
       ENVIRONMENT: ci
     steps:
@@ -36,7 +36,7 @@ jobs:
           test-results: /root/test.json
   lint:
     runs-on: ubuntu-latest
-    container: golang:1.26.12-alpine
+    container: golang:1.27.5-alpine
     env:
       ENVIRONMENT: ci
     steps:
@@ -60,7 +60,7 @@ jobs:
           severity: HIGH,CRITICAL
   govulncheck:
     runs-on: ubuntu-latest
-    container: golang:1.26.12-alpine
+    container: golang:1.27.5-alpine
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: apk update && apk add git make

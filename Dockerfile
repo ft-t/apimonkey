@@ -1,4 +1,4 @@
-FROM golang:1.26.12-bookworm
+FROM golang:1.27.5-bookworm
 RUN apt-get update && apt-get install zip git -y
 ADD . /src
 WORKDIR /src
