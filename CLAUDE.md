@@ -2,7 +2,7 @@
 
 ## Project
 
-API Monkey is a Go 1.26 Stream Deck plugin. It sends configured HTTP requests, processes responses, and updates Stream Deck keys. Releases package Windows x64 and macOS arm64 binaries with `resources/` into `com.ftt.apimonkey.sdPlugin.zip`.
+API Monkey is a Go 1.27 Stream Deck plugin. It sends configured HTTP requests, processes responses, and updates Stream Deck keys. Releases package Windows x64 and macOS arm64 binaries with `resources/` into `com.ftt.apimonkey.sdPlugin.zip`.
 
 Read [README.md](README.md), [docs/usage.md](docs/usage.md), and [docs/lua.md](docs/lua.md) before changing user-visible behavior.
 
